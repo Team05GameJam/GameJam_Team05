@@ -3238,7 +3238,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zegar
   zegar: {fileID: 1509544097}
-  timeSpeed: 100
+  timeSpeed: 60
   startHour: 22
   startMinute: 0
 --- !u!114 &1509544097
