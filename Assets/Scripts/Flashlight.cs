@@ -5,14 +5,13 @@ using UnityEngine.Rendering.Universal;
 public class Flashlight : MonoBehaviour
 {
     [SerializeField] private float lightIntensityOn = 5;
+    [SerializeField] private Light2D flashlightLight;
 
     private float lightIntensityOff = 0;
-    private Light2D flashlightLight;
     private bool bLightOn;
     
     void Start()
     {
-        flashlightLight = FindAnyObjectByType<Light2D>();
         flashlightLight.intensity = 0;
     }
 
