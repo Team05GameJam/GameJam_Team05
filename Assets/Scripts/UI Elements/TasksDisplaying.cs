@@ -12,8 +12,8 @@ public class TasksDisplaying : MonoBehaviour
     private string[] tasks =
     {
         "Remantle the Armour on the stand",
-        "Rebuild the dinosour",
-        "",
+        "Rebuild the Dinosour skeleton",
+        "Repair the Vase",
         "",
 
     };
@@ -56,7 +56,7 @@ public class TasksDisplaying : MonoBehaviour
         }
 
         UpdateTaskList();
-
+            
     }
 
     public void RemoveTask(int room, int task)
