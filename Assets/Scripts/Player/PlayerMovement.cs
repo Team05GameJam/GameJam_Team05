@@ -7,6 +7,8 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
+    private bool canControlPlayer = true;
+    
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -14,7 +16,10 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        rb.linearVelocity = moveInput * movementSpeed;
+        if (canControlPlayer)
+        {
+            rb.linearVelocity = moveInput * movementSpeed;
+        }
         UpdateFacingDirection();
     }
 
@@ -24,7 +29,17 @@ public class PlayerMovement : MonoBehaviour
         } 
     }
 
+    public void DisableControl()
+    {
+        canControlPlayer = false;
+        rb.linearVelocity = Vector2.zero;
+    }
 
+    public void EnableControl()
+    {
+        canControlPlayer = true;
+    }
+    
     private void UpdateFacingDirection()
     {
         if (moveInput.sqrMagnitude < 0.01f)
