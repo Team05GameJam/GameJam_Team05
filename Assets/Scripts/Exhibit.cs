@@ -5,11 +5,16 @@ public class Exhibit : MonoBehaviour
 
 
     [SerializeField] bool isBroken = true;
+    [SerializeField] float repairDuration = 0f;
+
+    [SerializeField] private Sprite brokenSprite;
+    [SerializeField] private Sprite repairedSprite;
 
     [SerializeField] private Color brokenColor = Color.red;
     [SerializeField] private Color repairedColor = Color.green;
 
     private SpriteRenderer spriteRenderer;
+    private float currentRepairTime = 0f;
 
     public bool ExhibitIsBroken => isBroken;
 
@@ -28,6 +33,28 @@ public class Exhibit : MonoBehaviour
         UpdateVisuals(true);
     }
 
+    public void MakeRepair(float deltaTime)
+    {
+        if (!isBroken)
+        {
+            return;
+        }
+        currentRepairTime += deltaTime;
+
+        if (currentRepairTime >= repairDuration)
+        {
+            RepairExhibit();
+        }
+
+    }
+
+    public void ResetRepairProgress()
+    {
+        currentRepairTime = 0f;
+    }
+
+
+
     public void RepairExhibit()
     {
         if (!isBroken)
@@ -35,6 +62,7 @@ public class Exhibit : MonoBehaviour
             return;
         }
         UpdateVisuals(false);
+        currentRepairTime = 0f;
         Debug.Log("Repaired exhibit");
     }
 

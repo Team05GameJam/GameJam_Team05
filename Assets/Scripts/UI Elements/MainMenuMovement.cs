@@ -10,6 +10,13 @@ public class MainMenuMovement : MonoBehaviour
     [SerializeField] private GameObject MainMenuPanel;
 
 
+    public void Start()
+    {
+        MainMenuPanel.SetActive(true);
+        SettingsPanel.SetActive(false);
+        CreditsPanel.SetActive(false);
+    }
+
 
     public void StartGame()
     {
@@ -25,8 +32,6 @@ public class MainMenuMovement : MonoBehaviour
 
     public void ToggleCredits()
     {
-        
-
         MainMenuPanel.SetActive(!MainMenuPanel.activeSelf);
         CreditsPanel.SetActive(!CreditsPanel.activeSelf);
     }
