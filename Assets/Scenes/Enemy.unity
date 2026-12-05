@@ -571,7 +571,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed56f23189104c93bfc8a41894850baf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
-  enemySpawnDelayBounds: {x: 100, y: 160}
+  enemySpawnDelayBounds: {x: 10, y: 16}
   minEnemySpawnDelayBounds: {x: 45, y: 75}
   spawnDelayDecrease: 9
   spawnRadius: 8

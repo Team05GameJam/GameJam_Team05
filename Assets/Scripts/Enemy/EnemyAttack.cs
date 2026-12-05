@@ -20,18 +20,22 @@ public class EnemyAttack : MonoBehaviour
     private bool _isAttackInitiated = false;
     private bool _isCheckingTask = false;
     private bool _isChasing = false;
+    private EnemyMessage _enemyMessage;
 
     private void Awake()
     {
         _body = GetComponent<Rigidbody2D>();
         _playerStatus = FindFirstObjectByType<PlayerStatus>();
         _tasks = new List<EnemyAttackTask> { new DontLookEnemyTask(_playerStatus), new HideEnemyTask(_playerStatus, _body), new FlashlightOffEnemyTask(_playerStatus), new SafeEnemyTask(_playerStatus), new DontMoveEnemyTask(_playerStatus) };//, , new PlugEarsEnemyTask(_playerStatus), };
+        _enemyMessage = GetComponentInChildren<EnemyMessage>();
         StartCoroutine(InitiateAttack());
     }
+    
 
     private void Update()
     {
         if(!_isAttackInitiated) return;
+        _enemyMessage.isVisible = true;
         if (_isCheckingTask)
         {
             if (_currentTaskCompletedDelay > 0.0f)
@@ -48,6 +52,7 @@ public class EnemyAttack : MonoBehaviour
             {
                 Debug.Log("task completed");
                 _isCheckingTask = false;
+                _enemyMessage.isVisible = false;
                 Destroy(gameObject);
             }
         }
@@ -86,6 +91,7 @@ public class EnemyAttack : MonoBehaviour
         PlayerMovement playerMovement = collision.GetComponent<PlayerMovement>();
         if(playerMovement)
         {
+            _enemyMessage.isVisible = false;
             Destroy(gameObject);
         }
     }
