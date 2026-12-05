@@ -3,17 +3,16 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private float movementSpeed = 5f;
+    [SerializeField] private float movementSpeed = 10f;
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
-    void Start()
+    private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         rb.linearVelocity = moveInput * movementSpeed;
     }
