@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1066380686745164545, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
       propertyPath: m_Name
-      value: Exhibit
+      value: Vase
       objectReference: {fileID: 0}
     - target: {fileID: 2270353498253149703, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
       propertyPath: m_LocalPosition.x
@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4290663323591322540, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5404749778001999961, guid: f5680285d467a104f9e0e7d26073e77f, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
