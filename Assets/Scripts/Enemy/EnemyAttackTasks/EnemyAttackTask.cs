@@ -4,12 +4,13 @@ namespace Enemy
 {
     public class EnemyAttackTask
     {
-        protected float SafeWindow = 2f;
-        protected Vector2 TaskCompletedDelayBounds = new Vector2(1f, 10f);
+        protected float SafeWindow;
+        protected Vector2 TaskCompletedDelayBounds;
 
-        public EnemyAttackTask()
+        public EnemyAttackTask(float  safeWindow, Vector2 taskCompletedDelayBounds)
         {
-            Debug.Log("Task: " + this.GetType() + "Safe window: " + SafeWindow + ", TaskCompletedDelay: " + TaskCompletedDelayBounds);
+            this.SafeWindow = safeWindow;
+            this.TaskCompletedDelayBounds = taskCompletedDelayBounds;
         }
 
         public float GetSafeWindowTime()

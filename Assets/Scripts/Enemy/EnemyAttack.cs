@@ -7,7 +7,7 @@ using Random = UnityEngine.Random;
 
 public class EnemyAttack : MonoBehaviour
 {
-    private List<EnemyAttackTask> _tasks = new List<EnemyAttackTask>();
+    private List<EnemyAttackTask> _tasks;
 
     private EnemyAttackTask _currentTask;
     private float _currentSafeWindowTimer;
@@ -18,7 +18,8 @@ public class EnemyAttack : MonoBehaviour
 
     private void Awake()
     {
-        _tasks.Add(new FlashlightOffEnemyTask());
+        _tasks = new List<EnemyAttackTask> {new DontLookEnemyTask(), new FlashlightOffEnemyTask(),
+                                            new PlugEarsEnemyTask(), new HideEnemyTask(), new SafeEnemyTask()};
         StartCoroutine(InitiateAttack());
     }
 
@@ -54,7 +55,7 @@ public class EnemyAttack : MonoBehaviour
         
         _isAttackInitiated = true;
         _isCheckingTask = false;
-        Debug.Log("task initiated, taskCompletedDelay: " + _currentTaskCompletedDelay);
+        Debug.Log("task:" + _currentTask +" initiated, taskCompletedDelay: " + _currentTaskCompletedDelay);
         
         yield return new WaitForSeconds(_currentSafeWindowTimer);
         _isCheckingTask = true;
