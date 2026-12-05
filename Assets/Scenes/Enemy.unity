@@ -119,6 +119,90 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &375721280
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 375721281}
+  - component: {fileID: 375721282}
+  m_Layer: 9
+  m_Name: EnemySpawnArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &375721281
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 375721280}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1025750518}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!60 &375721282
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 375721280}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.18695188, y: 3.1187873}
+      - {x: -3.9547489, y: 2.8764887}
+      - {x: -0.5877852, y: -0.80901706}
+      - {x: 0.9367622, y: -1.5443608}
+      - {x: 6.1483173, y: 1.9168026}
+  m_UseDelaunayMesh: 1
 --- !u!1001 &444585529
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -449,13 +533,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 6892446201431381197, guid: 142a291442ed1c3439adc26c467cdde0, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6892446201431381197, guid: 142a291442ed1c3439adc26c467cdde0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1100013313}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 142a291442ed1c3439adc26c467cdde0, type: 3}
 --- !u!1 &1025750516
 GameObject:
@@ -467,7 +552,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1025750518}
   - component: {fileID: 1025750517}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: EnemyManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -486,11 +571,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed56f23189104c93bfc8a41894850baf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
-  enemySpawnRateBounds: {x: 20, y: 30}
+  enemySpawnDelayBounds: {x: 100, y: 160}
+  minEnemySpawnDelayBounds: {x: 45, y: 75}
+  spawnDelayDecrease: 9
   spawnRadius: 8
   enemyPrefab: {fileID: 2246498630636418576, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-  StartingHour: 20
-  PeakAggressionHour: 24
 --- !u!4 &1025750518
 Transform:
   m_ObjectHideFlags: 0
@@ -503,35 +588,10 @@ Transform:
   m_LocalPosition: {x: 2.38155, y: 0.52814, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 375721281}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1100013312 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6892446201431381197, guid: 142a291442ed1c3439adc26c467cdde0, type: 3}
-  m_PrefabInstance: {fileID: 629113993}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1100013313
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1100013312}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2627f8534031e474f91b5dc5904a395b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatus
-  enemyLayerMask:
-    serializedVersion: 2
-    m_Bits: 64
-  obstacleLayerMask:
-    serializedVersion: 2
-    m_Bits: 128
-  viewRadius: 10
-  viewAngle: 45
-  castDistance: 50
 --- !u!1 &1162262526
 GameObject:
   m_ObjectHideFlags: 0
@@ -543,7 +603,7 @@ GameObject:
   - component: {fileID: 1162262529}
   - component: {fileID: 1162262528}
   - component: {fileID: 1162262527}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}

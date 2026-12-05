@@ -25,7 +25,7 @@ public class EnemyAttack : MonoBehaviour
     {
         _body = GetComponent<Rigidbody2D>();
         _playerStatus = FindFirstObjectByType<PlayerStatus>();
-        _tasks = new List<EnemyAttackTask> { new DontLookEnemyTask(_playerStatus), new HideEnemyTask(_playerStatus, _body), new FlashlightOffEnemyTask(_playerStatus), new SafeEnemyTask(_playerStatus) };//, , new PlugEarsEnemyTask(_playerStatus), };
+        _tasks = new List<EnemyAttackTask> { new DontLookEnemyTask(_playerStatus), new HideEnemyTask(_playerStatus, _body), new FlashlightOffEnemyTask(_playerStatus), new SafeEnemyTask(_playerStatus), new DontMoveEnemyTask(_playerStatus) };//, , new PlugEarsEnemyTask(_playerStatus), };
         StartCoroutine(InitiateAttack());
     }
 

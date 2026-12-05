@@ -4,10 +4,12 @@ using UnityEngine;
 public class PlayerStatus : MonoBehaviour
 {
     private PlayerMovement _playerMovement;
+    private Rigidbody2D _playerBody;
     private Flashlight _flashlight;
     private void Awake()
     {
         _playerMovement = GetComponent<PlayerMovement>();
+        _playerBody = GetComponent<Rigidbody2D>();
         _flashlight = GetComponent<Flashlight>();
     }
 
@@ -33,7 +35,7 @@ public class PlayerStatus : MonoBehaviour
         var hits = Physics2D.OverlapCircleAll(pos, viewRadius, enemyLayerMask);
 
         foreach (var hit in hits)
-        {
+        { 
             
             Vector2 direction = ((Vector2)hit.transform.position - pos).normalized;
 
@@ -43,7 +45,12 @@ public class PlayerStatus : MonoBehaviour
             {
                 return true;
             }
+            else
+            {
+                Debug.Log("Blocked");
+            }
         }
+        
         return false;
     }
     
@@ -63,6 +70,11 @@ public class PlayerStatus : MonoBehaviour
     public bool IsFlashlightOn()
     {
         return _flashlight.IsFlashlightOn();
+    }
+
+    public bool IsPlayerMoving()
+    {
+        return !Mathf.Approximately(_playerBody.linearVelocityX, 0) || !Mathf.Approximately(_playerBody.linearVelocityY, 0);
     }
 
     public void OnDrawGizmos()
