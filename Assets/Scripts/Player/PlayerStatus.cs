@@ -4,9 +4,11 @@ using UnityEngine;
 public class PlayerStatus : MonoBehaviour
 {
     private PlayerMovement _playerMovement;
+    private Flashlight _flashlight;
     private void Awake()
     {
         _playerMovement = GetComponent<PlayerMovement>();
+        _flashlight = GetComponent<Flashlight>();
     }
 
     public Vector2 GetPlayerOrientationVector()
@@ -56,6 +58,11 @@ public class PlayerStatus : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    public bool IsFlashlightOn()
+    {
+        return _flashlight.IsFlashlightOn();
     }
 
     public void OnDrawGizmos()

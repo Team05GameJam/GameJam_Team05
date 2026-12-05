@@ -29,4 +29,9 @@ public class Flashlight : MonoBehaviour
             bLightOn = true;
         }
     }
+
+    public bool IsFlashlightOn()
+    {
+        return bLightOn;
+    }
 }

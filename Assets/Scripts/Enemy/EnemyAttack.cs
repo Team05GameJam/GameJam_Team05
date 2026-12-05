@@ -7,6 +7,9 @@ using Random = UnityEngine.Random;
 
 public class EnemyAttack : MonoBehaviour
 {
+    [SerializeField] private float chaseSpeed = 10;
+    private Rigidbody2D _body;
+    
     private List<EnemyAttackTask> _tasks;
     
     private PlayerStatus _playerStatus;
@@ -20,8 +23,9 @@ public class EnemyAttack : MonoBehaviour
 
     private void Awake()
     {
+        _body = GetComponent<Rigidbody2D>();
         _playerStatus = FindFirstObjectByType<PlayerStatus>();
-        _tasks = new List<EnemyAttackTask> { new DontLookEnemyTask(_playerStatus), new HideEnemyTask(_playerStatus, GetComponent<Rigidbody2D>()) };//, new FlashlightOffEnemyTask(_playerStatus), new PlugEarsEnemyTask(_playerStatus), new SafeEnemyTask(_playerStatus)};
+        _tasks = new List<EnemyAttackTask> { new DontLookEnemyTask(_playerStatus), new HideEnemyTask(_playerStatus, _body), new FlashlightOffEnemyTask(_playerStatus), new SafeEnemyTask(_playerStatus) };//, , new PlugEarsEnemyTask(_playerStatus), };
         StartCoroutine(InitiateAttack());
     }
 
@@ -44,7 +48,14 @@ public class EnemyAttack : MonoBehaviour
             {
                 Debug.Log("task completed");
                 _isCheckingTask = false;
+                Destroy(gameObject);
             }
+        }
+
+        if (_isChasing)
+        {
+            Vector2 directionToPlayer = (_playerStatus.transform.position - transform.position).normalized;
+            _body.linearVelocity = directionToPlayer * chaseSpeed;
         }
     }
 
@@ -68,5 +79,14 @@ public class EnemyAttack : MonoBehaviour
     private EnemyAttackTask GetRandomAttackTask()
     {
         return _tasks[Random.Range(0, _tasks.Count)];
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        PlayerMovement playerMovement = collision.GetComponent<PlayerMovement>();
+        if(playerMovement)
+        {
+            Destroy(gameObject);
+        }
     }
 }

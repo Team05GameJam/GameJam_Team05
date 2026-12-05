@@ -8,7 +8,7 @@ namespace Enemy
 
         public override bool IsTaskCompleted()
         {
-            return true;
+            return !PlayerStatusComponent.IsFlashlightOn();
         }
     }
 }
