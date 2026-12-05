@@ -4,6 +4,16 @@ namespace Enemy
 {
     public class HideEnemyTask : EnemyAttackTask
     {
-        public HideEnemyTask() : base(7f, new Vector2(5f, 8f)) {}
+        private Rigidbody2D _body;
+
+        public HideEnemyTask(PlayerStatus playerStatus, Rigidbody2D body) : base(7f, new Vector2(5f, 8f), playerStatus)
+        {
+            _body = body;
+        }
+
+        public override bool IsTaskCompleted()
+        {
+            return PlayerStatusComponent.IsObstacleBlocking(_body.position);
+        }
     }
 }

@@ -6,11 +6,13 @@ namespace Enemy
     {
         protected float SafeWindow;
         protected Vector2 TaskCompletedDelayBounds;
+        protected PlayerStatus PlayerStatusComponent;
 
-        public EnemyAttackTask(float  safeWindow, Vector2 taskCompletedDelayBounds)
+        public EnemyAttackTask(float  safeWindow, Vector2 taskCompletedDelayBounds,  PlayerStatus playerStatus)
         {
             this.SafeWindow = safeWindow;
             this.TaskCompletedDelayBounds = taskCompletedDelayBounds;
+            this.PlayerStatusComponent = playerStatus;
         }
 
         public float GetSafeWindowTime()

@@ -8,6 +8,8 @@ using Random = UnityEngine.Random;
 public class EnemyAttack : MonoBehaviour
 {
     private List<EnemyAttackTask> _tasks;
+    
+    private PlayerStatus _playerStatus;
 
     private EnemyAttackTask _currentTask;
     private float _currentSafeWindowTimer;
@@ -18,8 +20,8 @@ public class EnemyAttack : MonoBehaviour
 
     private void Awake()
     {
-        _tasks = new List<EnemyAttackTask> {new DontLookEnemyTask(), new FlashlightOffEnemyTask(),
-                                            new PlugEarsEnemyTask(), new HideEnemyTask(), new SafeEnemyTask()};
+        _playerStatus = FindFirstObjectByType<PlayerStatus>();
+        _tasks = new List<EnemyAttackTask> { new DontLookEnemyTask(_playerStatus), new HideEnemyTask(_playerStatus, GetComponent<Rigidbody2D>()) };//, new FlashlightOffEnemyTask(_playerStatus), new PlugEarsEnemyTask(_playerStatus), new SafeEnemyTask(_playerStatus)};
         StartCoroutine(InitiateAttack());
     }
 
