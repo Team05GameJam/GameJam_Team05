@@ -341,6 +341,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Flashlight
   lightIntensityOn: 38.31
+  flashlightLight: {fileID: 8767901238138578332}
 --- !u!1 &7363881709510672537
 GameObject:
   m_ObjectHideFlags: 0
