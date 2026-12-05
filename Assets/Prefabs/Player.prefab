@@ -301,7 +301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebe4cdce6374eed4bb9405cea364dcb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  movementSpeed: 1
+  movementSpeed: 3
 --- !u!114 &952526771048757652
 MonoBehaviour:
   m_ObjectHideFlags: 0
