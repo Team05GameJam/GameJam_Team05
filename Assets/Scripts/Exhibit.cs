@@ -28,7 +28,7 @@ public class Exhibit : MonoBehaviour
     private float currentRepairTime = 0f;
 
     public bool ExhibitIsBroken => isBroken;
-    public string TaskLabel => $"{taskDescription} in the {room}";
+    public string TaskLabel => $"{taskDescription} in the {room} room";
 
     void Awake()
     {
