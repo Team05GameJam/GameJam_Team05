@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1066380686745164545, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
       propertyPath: m_Name
-      value: Exhibit
+      value: Armor Stand
       objectReference: {fileID: 0}
     - target: {fileID: 2270353498253149703, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
       propertyPath: m_LocalPosition.x
@@ -51,6 +51,38 @@ PrefabInstance:
     - target: {fileID: 2270353498253149703, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4290663323591322540, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 2497581496732311468, guid: dffd9ebb322f7094396c6f5266b50eab, type: 3}
+    - target: {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: room
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: brokenSprite
+      value: 
+      objectReference: {fileID: 3977962055990212601, guid: edf7c3b758b61294e88db530248c666c, type: 3}
+    - target: {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: repairDuration
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: repairedSprite
+      value: 
+      objectReference: {fileID: 2497581496732311468, guid: dffd9ebb322f7094396c6f5266b50eab, type: 3}
+    - target: {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: taskDescription
+      value: Put the helmet back on
+      objectReference: {fileID: 0}
+    - target: {fileID: 8808651440125571440, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.9375
+      objectReference: {fileID: 0}
+    - target: {fileID: 8808651440125571440, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.875
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
