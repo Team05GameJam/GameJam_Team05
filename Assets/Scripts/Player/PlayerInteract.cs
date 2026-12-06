@@ -17,7 +17,7 @@ public class PlayerInteract : MonoBehaviour
 
     public void Interact(InputAction.CallbackContext context)
     {
-        if (!context.started)
+        if (context.started)
         {
 
             if (currentComputer != null)
@@ -35,14 +35,16 @@ public class PlayerInteract : MonoBehaviour
         }
         else if (context.canceled)
         {
-            isHoldingInteract = false;
-
-            if (currentExhibit != null)
-            {
-                currentExhibit.ResetRepairProgress();
-            }
+            StopRepairing();
         }
      
+    }
+
+    private void StopRepairing()
+    {
+        isHoldingInteract = false;
+        if (currentExhibit != null)
+            currentExhibit.ResetRepairProgress();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

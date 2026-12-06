@@ -81,6 +81,14 @@ PrefabInstance:
       value: Repair the Statue
       objectReference: {fileID: 0}
     - target: {fileID: 8808651440125571440, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8808651440125571440, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8808651440125571440, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
       value: 0.78125
       objectReference: {fileID: 0}
