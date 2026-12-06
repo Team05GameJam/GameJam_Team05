@@ -49,6 +49,11 @@ public class Zegar : MonoBehaviour
         string clocktext=string.Format("{0:00}:{1:00}",hour, minutes);
         zegar.text = clocktext;
 
+        if(time> 86400)
+        {
+            time = 0;
+        }
+
     }
     public void AddMinutes(int minutes)
     {

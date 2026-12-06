@@ -4,8 +4,8 @@ public class Exhibit : MonoBehaviour
 { 
 
 
-    [SerializeField] bool isBroken = true;
-    [SerializeField] float repairDuration = 0f;
+    [SerializeField] protected bool isBroken = true;
+    [SerializeField] protected float repairDuration = 0f;
 
     [SerializeField] private Sprite brokenSprite;
     [SerializeField] private Sprite repairedSprite;
@@ -24,7 +24,7 @@ public class Exhibit : MonoBehaviour
         UpdateVisuals(isBroken);
     }
 
-    public void BreakExhibit()
+    public virtual void BreakExhibit()
     {
         if (isBroken)
         {
@@ -55,15 +55,14 @@ public class Exhibit : MonoBehaviour
 
 
 
-    public void RepairExhibit()
+    public virtual void RepairExhibit()
     {
         if (!isBroken)
         {
             return;
         }
-        UpdateVisuals(false);
         currentRepairTime = 0f;
-        Debug.Log("Repaired exhibit");
+        UpdateVisuals(false);
     }
 
 
