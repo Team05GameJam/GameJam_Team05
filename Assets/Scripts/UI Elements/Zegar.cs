@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using TMPro;
 
@@ -6,24 +7,38 @@ using TMPro;
 public class Zegar : MonoBehaviour
 {
 
+    public static Zegar Instance { get; set; }
+
     [SerializeField] private TMP_Text zegar;
     [SerializeField] private float timeSpeed = 2.0f; //predkosc czasu w grze, Edytuj w interface Sceny. funckja Zegar
     [SerializeField] private int startHour = 22;
     [SerializeField] private int startMinute = 0;
+    [SerializeField] private int stopBreakingHour = 4; 
 
     private float time;
+    private int previousHour;
+    private int currentHour;
+    public bool CanExhibitsBreak => currentHour >= startHour || currentHour < stopBreakingHour;
 
+    
+    public event Action<int> OnHourChanged;
+    private void Awake()
+    {
+        Instance = this;
+    }
 
 
     void Start()
     {
         time = startHour * 3600f + startMinute * 60f;
+        previousHour = startHour;
         UpdateClock();
+        
+        FindFirstObjectByType<EnemyManager>().SetClock(this);
     }
 
     void Update()
     {
-        Debug.Log(time);
         time +=timeSpeed*Time.deltaTime;
         UpdateClock();
     }
@@ -31,6 +46,12 @@ public class Zegar : MonoBehaviour
     void UpdateClock()
     {
         int hour = Mathf.FloorToInt(time / 3600f);
+        currentHour = hour % 24;
+        if (hour != previousHour)
+        {
+            OnHourChanged?.Invoke(hour - previousHour);
+            previousHour = hour;
+        }
         int minutes = Mathf.FloorToInt((time-hour * 3600f)/60f);
 
 
