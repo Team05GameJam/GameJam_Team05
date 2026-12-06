@@ -1,10 +1,21 @@
+using System;
 using UnityEngine;
 
 public class Exhibit : MonoBehaviour
 { 
+    public enum MusemRoom
+    {
+        Red, Green, Blue, Yellow, WestCorridor, EastCorridor, NorthCorridor, MainHall
+    }
+
+    public static event Action<Exhibit> OnExhibitBroken;
+    public static event Action<Exhibit> OnExhibitRepaired;
 
 
-    [SerializeField] protected bool isBroken = true;
+    [SerializeField] MusemRoom room = MusemRoom.MainHall;
+    [SerializeField] protected string taskDescription = "Repair the exhibit";
+
+    [SerializeField] protected bool isBroken = false;
     [SerializeField] protected float repairDuration = 0f;
     public float RepairDuration => repairDuration;
 
@@ -18,10 +29,11 @@ public class Exhibit : MonoBehaviour
     private float currentRepairTime = 0f;
 
     public bool ExhibitIsBroken => isBroken;
+    public string TaskLabel => $"{taskDescription} in the {room}";
 
     void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         UpdateVisuals(isBroken);
     }
 
@@ -31,7 +43,13 @@ public class Exhibit : MonoBehaviour
         {
             return;
         }
+
+        if (Zegar.Instance != null && !Zegar.Instance.CanExhibitsBreak)
+
+
+        ResetRepairProgress();
         UpdateVisuals(true);
+        OnExhibitBroken?.Invoke(this);
     }
 
     public void MakeRepair(float deltaTime)
@@ -64,6 +82,7 @@ public class Exhibit : MonoBehaviour
         }
         currentRepairTime = 0f;
         UpdateVisuals(false);
+        OnExhibitRepaired?.Invoke(this);
     }
 
 

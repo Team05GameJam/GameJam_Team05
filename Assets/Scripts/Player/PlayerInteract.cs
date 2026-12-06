@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerInteract : MonoBehaviour
 {
+    private Computer currentComputer;
     private Exhibit currentExhibit;
     private bool isHoldingInteract;
     private TaskWheel taskWheel;
@@ -24,6 +25,13 @@ public class PlayerInteract : MonoBehaviour
 
         if (context.started)
         {
+
+            if (currentComputer != null)
+            {
+                currentComputer.UseComputer();
+                return;
+            }
+
             isHoldingInteract = true;
 
             if (currentExhibit != null && currentExhibit.ExhibitIsBroken)
@@ -53,7 +61,13 @@ public class PlayerInteract : MonoBehaviour
         {
             currentExhibit = exhibit;
         }
+
+        else if (collision.TryGetComponent(out Computer computer))
+        {
+            currentComputer = computer;
+        }
     }
+
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.TryGetComponent(out Exhibit exhibit) && exhibit == currentExhibit)
@@ -63,6 +77,10 @@ public class PlayerInteract : MonoBehaviour
 
             isHoldingInteract = false;
             currentExhibit = null;
+        }
+        else if (collision.TryGetComponent(out Computer computer) && computer == currentComputer)
+        {
+            currentComputer = null;
         }
     }
 
