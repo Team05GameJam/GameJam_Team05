@@ -90,7 +90,20 @@ public class Exhibit : MonoBehaviour
     private void UpdateVisuals(bool broken)
     {
         isBroken = broken;
-        spriteRenderer.color = isBroken ? brokenColor : repairedColor;
+        
+
+        if (spriteRenderer == null)
+        {
+            return;
+        }
+        if (isBroken)
+        {
+            spriteRenderer.sprite = brokenSprite != null ? brokenSprite : spriteRenderer.sprite;
+        }
+        else
+        {
+            spriteRenderer.sprite = repairedSprite != null ? repairedSprite : spriteRenderer.sprite;
+        }
     }
 
 }

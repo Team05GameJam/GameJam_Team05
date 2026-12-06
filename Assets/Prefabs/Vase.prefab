@@ -86,7 +86,7 @@ MonoBehaviour:
   taskDescription: Repair the Vase
   isBroken: 1
   repairDuration: 0.5
-  brokenSprite: {fileID: 0}
-  repairedSprite: {fileID: 0}
+  brokenSprite: {fileID: 2094878118744739197, guid: 9b7c451db1944b440a832e7e148368f8, type: 3}
+  repairedSprite: {fileID: -5404749778001999961, guid: f5680285d467a104f9e0e7d26073e77f, type: 3}
   brokenColor: {r: 1, g: 0, b: 0, a: 1}
   repairedColor: {r: 0, g: 1, b: 0, a: 1}

@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1066380686745164545, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
       propertyPath: m_Name
-      value: Exhibit
+      value: Statue 2
       objectReference: {fileID: 0}
     - target: {fileID: 2270353498253149703, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
       propertyPath: m_LocalPosition.x
@@ -51,6 +51,34 @@ PrefabInstance:
     - target: {fileID: 2270353498253149703, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4290663323591322540, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -6237285188460288592, guid: b4e87a9de10ad6443b845b2027b13235, type: 3}
+    - target: {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: brokenSprite
+      value: 
+      objectReference: {fileID: -3870723692812373345, guid: b4e87a9de10ad6443b845b2027b13235, type: 3}
+    - target: {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: repairDuration
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: repairedSprite
+      value: 
+      objectReference: {fileID: -6237285188460288592, guid: b4e87a9de10ad6443b845b2027b13235, type: 3}
+    - target: {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: taskDescription
+      value: Repair the Statue
+      objectReference: {fileID: 0}
+    - target: {fileID: 8808651440125571440, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.71875
+      objectReference: {fileID: 0}
+    - target: {fileID: 8808651440125571440, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.78125
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

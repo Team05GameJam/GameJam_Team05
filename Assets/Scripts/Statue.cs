@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Painting : Exhibit
+public class Statue : Exhibit
 {
 
     private void Reset()
