@@ -39,7 +39,7 @@ public class PlayerStatus : MonoBehaviour
             
             Vector2 direction = ((Vector2)hit.transform.position - pos).normalized;
 
-            if (Vector2.Angle(transform.up, direction) > viewAngle * 0.5f) continue;
+            if (Vector2.Angle(_playerMovement.Orientation, direction) > viewAngle * 0.5f) continue;
             float castDistance = Vector2.Distance(pos, hit.transform.position);
             if (!Physics2D.Raycast(pos, direction, castDistance, obstacleLayerMask))
             {
@@ -88,12 +88,15 @@ public class PlayerStatus : MonoBehaviour
 
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(transform.position, viewRadius);
-
-        Vector3 left  = Quaternion.Euler(0, 0,  viewAngle * 0.5f) * transform.up;
-        Vector3 right = Quaternion.Euler(0, 0, -viewAngle * 0.5f) * transform.up;
-
-        Gizmos.color = Color.magenta;
-        Gizmos.DrawLine(transform.position, transform.position + left  * viewRadius);
-        Gizmos.DrawLine(transform.position, transform.position + right * viewRadius);
+        if (_playerMovement)
+        {
+            Vector3 left  = Quaternion.Euler(0, 0,  viewAngle * 0.5f) * _playerMovement.Orientation;
+            Vector3 right = Quaternion.Euler(0, 0, -viewAngle * 0.5f) * _playerMovement.Orientation;
+            
+            Gizmos.color = Color.magenta;
+            Gizmos.DrawLine(transform.position, transform.position + left  * viewRadius);
+            Gizmos.DrawLine(transform.position, transform.position + right * viewRadius);
+        }
+        
     }
 }
