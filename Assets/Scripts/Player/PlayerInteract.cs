@@ -52,15 +52,15 @@ public class PlayerInteract : MonoBehaviour
         }
         else if (context.canceled)
         {
-            isHoldingInteract = false;
-
-            if (currentExhibit != null)
-            {
-                currentExhibit.ResetRepairProgress();
-            }
-
-            taskWheel?.CancelTask();
+            StopRepairing();
         }
+    }
+
+    private void StopRepairing()
+    {
+        isHoldingInteract = false;
+        if (currentExhibit != null)
+            currentExhibit.ResetRepairProgress();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
