@@ -33,8 +33,17 @@ public class Zegar : MonoBehaviour
         time = startHour * 3600f + startMinute * 60f;
         previousHour = startHour;
         UpdateClock();
-        
-        FindFirstObjectByType<EnemyManager>().SetClock(this);
+
+        EnemyManager enemyManager = FindFirstObjectByType<EnemyManager>();
+
+        if (enemyManager != null)
+        {
+            enemyManager.SetClock(this);
+        }
+        else
+        {
+            Debug.LogWarning("EnemyManager not found");
+        }
     }
 
     void Update()
