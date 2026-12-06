@@ -80,7 +80,7 @@ public class PlayerStatus : MonoBehaviour
 
     public Area GetCurrentPlayerArea()
     {
-        return Area.Dino;
+        return Area.Medieval;
     }
 
     public void OnDrawGizmos()

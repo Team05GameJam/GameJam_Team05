@@ -121,7 +121,17 @@ public class EnemyAttack : MonoBehaviour
             _enemyMessage.isVisible = false;
             Zegar zegar = FindFirstObjectByType<Zegar>();
             if(zegar) zegar.AddHours(2);
-            Destroy(gameObject);
+            StartCoroutine(DestroyWithDelay());
         }
+    }
+
+    private IEnumerator DestroyWithDelay()
+    {
+        _enemyMessage.SetText("+2h");
+        GetComponent<Collider2D>().enabled = false;
+        GetComponent<SpriteRenderer>().enabled = false;
+        GetComponent<AudioSource>().volume = 0;
+        yield return new WaitForSeconds(2f);
+        Destroy(gameObject);
     }
 }
