@@ -4,17 +4,37 @@ using UnityEngine.InputSystem;
 public class PlayerInteract : MonoBehaviour
 {
     private Exhibit currentExhibit;
+    private bool isHoldingInteract;
+
+    private void Update()
+    {
+        if(isHoldingInteract && currentExhibit != null && currentExhibit.ExhibitIsBroken)
+        {
+            currentExhibit.MakeRepair(Time.deltaTime);
+        }
+    }
 
     public void Interact(InputAction.CallbackContext context)
     {
         if (!context.started)
         {
-            return;
+            isHoldingInteract = true;
+
+            if (currentExhibit != null && currentExhibit.ExhibitIsBroken)
+            {
+                currentExhibit.MakeRepair(0f);
+            }
         }
-        if (currentExhibit != null && currentExhibit.ExhibitIsBroken)
+        else if (context.canceled)
         {
-            currentExhibit.RepairExhibit();
+            isHoldingInteract = false;
+
+            if (currentExhibit != null)
+            {
+                currentExhibit.ResetRepairProgress();
+            }
         }
+     
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
