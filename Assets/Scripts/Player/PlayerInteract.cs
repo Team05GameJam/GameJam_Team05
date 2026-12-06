@@ -6,6 +6,7 @@ public class PlayerInteract : MonoBehaviour
     private Computer currentComputer;
     private Exhibit currentExhibit;
     private bool isHoldingInteract;
+    private TaskWheel taskWheel;
 
     private void Update()
     {
@@ -17,7 +18,12 @@ public class PlayerInteract : MonoBehaviour
 
     public void Interact(InputAction.CallbackContext context)
     {
-        if (!context.started)
+        if (taskWheel == null)
+            taskWheel = FindFirstObjectByType<TaskWheel>();
+
+        if (taskWheel == null) return;
+
+        if (context.started)
         {
 
             if (currentComputer != null)
@@ -31,6 +37,8 @@ public class PlayerInteract : MonoBehaviour
             if (currentExhibit != null && currentExhibit.ExhibitIsBroken)
             {
                 currentExhibit.MakeRepair(0f);
+                taskWheel.StartTask(currentExhibit.RepairDuration);
+
             }
         }
         else if (context.canceled)
@@ -41,8 +49,10 @@ public class PlayerInteract : MonoBehaviour
             {
                 currentExhibit.ResetRepairProgress();
             }
+            taskWheel.CancelTask();
+
         }
-     
+
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -62,6 +72,10 @@ public class PlayerInteract : MonoBehaviour
     {
         if (collision.TryGetComponent(out Exhibit exhibit) && exhibit == currentExhibit)
         {
+            currentExhibit.ResetRepairProgress();
+            taskWheel?.CancelTask();
+
+            isHoldingInteract = false;
             currentExhibit = null;
         }
         else if (collision.TryGetComponent(out Computer computer) && computer == currentComputer)
