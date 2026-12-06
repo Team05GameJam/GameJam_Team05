@@ -203,63 +203,6 @@ PolygonCollider2D:
       - {x: 0.9367622, y: -1.5443608}
       - {x: 6.1483173, y: 1.9168026}
   m_UseDelaunayMesh: 1
---- !u!1001 &444585529
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2246498630636418576, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-      propertyPath: m_Name
-      value: Enemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 6668911082826054527, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -4.2552366
-      objectReference: {fileID: 0}
-    - target: {fileID: 6668911082826054527, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.017137289
-      objectReference: {fileID: 0}
-    - target: {fileID: 6668911082826054527, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6668911082826054527, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6668911082826054527, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6668911082826054527, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6668911082826054527, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6668911082826054527, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6668911082826054527, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6668911082826054527, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 0ff411aa8cc69474d8ca8c166b843c2a, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -579,7 +522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed56f23189104c93bfc8a41894850baf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
-  enemySpawnDelayBounds: {x: 10, y: 16}
+  enemySpawnDelayBounds: {x: 100, y: 160}
   minEnemySpawnDelayBounds: {x: 45, y: 75}
   spawnDelayDecrease: 9
   spawnRadius: 8
@@ -747,4 +690,3 @@ SceneRoots:
   - {fileID: 1162262529}
   - {fileID: 629113993}
   - {fileID: 1025750518}
-  - {fileID: 444585529}
