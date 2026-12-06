@@ -12,6 +12,7 @@ public class EnemyAttack : MonoBehaviour
     [SerializeField] private RuntimeAnimatorController antiqueController;
     [SerializeField] private RuntimeAnimatorController dinoController;
     [SerializeField] private RuntimeAnimatorController japanController;
+    [SerializeField]  private EnemyMessage _enemyMessage;
     private Rigidbody2D _body;
     
     private List<EnemyAttackTask> _tasks;
@@ -24,7 +25,7 @@ public class EnemyAttack : MonoBehaviour
     private bool _isAttackInitiated = false;
     private bool _isCheckingTask = false;
     private bool _isChasing = false;
-    private EnemyMessage _enemyMessage;
+   
     private float _localScaleX;
     private Animator _animator;
 
@@ -34,7 +35,6 @@ public class EnemyAttack : MonoBehaviour
         _body = GetComponent<Rigidbody2D>();
         _playerStatus = FindFirstObjectByType<PlayerStatus>();
         _tasks = new List<EnemyAttackTask> { new DontLookEnemyTask(_playerStatus), new HideEnemyTask(_playerStatus, _body), new FlashlightOffEnemyTask(_playerStatus), new SafeEnemyTask(_playerStatus), new DontMoveEnemyTask(_playerStatus) };//, , new PlugEarsEnemyTask(_playerStatus), };
-        _enemyMessage = GetComponentInChildren<EnemyMessage>();
         _animator = GetComponent<Animator>();
         switch (_playerStatus.GetCurrentPlayerArea())
         {
@@ -121,17 +121,7 @@ public class EnemyAttack : MonoBehaviour
             _enemyMessage.isVisible = false;
             Zegar zegar = FindFirstObjectByType<Zegar>();
             if(zegar) zegar.AddHours(2);
-            StartCoroutine(DestroyWithDelay());
+            Destroy(gameObject);
         }
-    }
-
-    private IEnumerator DestroyWithDelay()
-    {
-        _enemyMessage.SetText("+2h");
-        GetComponent<Collider2D>().enabled = false;
-        GetComponent<SpriteRenderer>().enabled = false;
-        GetComponent<AudioSource>().volume = 0;
-        yield return new WaitForSeconds(2f);
-        Destroy(gameObject);
     }
 }
