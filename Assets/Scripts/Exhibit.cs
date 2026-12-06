@@ -17,7 +17,6 @@ public class Exhibit : MonoBehaviour
 
     [SerializeField] protected bool isBroken = false;
     [SerializeField] protected float repairDuration = 0f;
-    public float RepairDuration => repairDuration;
 
     [SerializeField] private Sprite brokenSprite;
     [SerializeField] private Sprite repairedSprite;
