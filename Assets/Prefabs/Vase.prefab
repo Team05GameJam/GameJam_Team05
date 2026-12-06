@@ -82,8 +82,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc60c8019fe004746a6f2a0052a72321, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vase
-  room: 7
-  taskDescription: Repair the Vase
   isBroken: 1
   repairDuration: 0.5
   brokenSprite: {fileID: 0}

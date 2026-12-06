@@ -6,65 +6,77 @@ public class TasksDisplaying : MonoBehaviour
 {
     [SerializeField] private TMP_Text tasksDisplay;
 
-    private readonly List<Exhibit> allExhibits = new List<Exhibit>();
-    private readonly List<Exhibit> activeTasks = new List<Exhibit>();
+    private string[] rooms = {"Red","Green","Blue"};
 
-    private void OnEnable()
+
+    private string[] tasks =
     {
-        Exhibit.OnExhibitRepaired += HandleExhibitRepaired;
+        "Remantle the Armour on the stand",
+        "Rebuild the Dinosour skeleton",
+        "Repair the Vase",
+        "",
+
+    };
+
+    private List<Vector2Int> activeTasks = new List<Vector2Int>();
+
+
+
+    void Start()
+    {
+        NewTask(1);
     }
 
-    private void OnDisable()
+    public void NewTask(int amount)
     {
-        Exhibit.OnExhibitRepaired -= HandleExhibitRepaired;
-    }
-
-
-    public void FindBrokenExhibits()
-    {
-        Exhibit[] allExhibits  = FindObjectsByType<Exhibit>(FindObjectsSortMode.None);
-        Debug.Log($"{allExhibits.Length}");
-        bool isAdded = false;
-
-        foreach (Exhibit exhibit in allExhibits)
+        List<Vector2Int> availableTasks = new List<Vector2Int>();
+        for (int i = 0; i < rooms.Length; i++)
         {
-            if (exhibit.ExhibitIsBroken && !activeTasks.Contains(exhibit))
+            for (int j = 0; j < tasks.Length; j++)
             {
-                activeTasks.Add(exhibit);
-                isAdded = true;
+                if (string.IsNullOrWhiteSpace(tasks[j]))
+                    continue;
+                Vector2Int task = new Vector2Int(i, j);
+
+                if (!activeTasks.Contains(task))
+                {
+                    availableTasks.Add(task);
+                }
             }
         }
-
-        if (isAdded)
+        for (int i = 0; i < amount; i++)
         {
-            UpdateTaskList();
+            if (availableTasks.Count == 0)
+                break;
+
+            int random = Random.Range(0, availableTasks.Count);
+
+            activeTasks.Add(availableTasks[random]);
+            availableTasks.RemoveAt(random);
         }
+
+        UpdateTaskList();
+            
     }
 
-
-
-    private void HandleExhibitRepaired(Exhibit exhibit)
+    public void RemoveTask(int room, int task)
     {
-        if (activeTasks.Remove(exhibit))
-        {
-            UpdateTaskList();
-        }
+        activeTasks.Remove(new Vector2Int(room, task));
+        UpdateTaskList();
     }
 
     private void UpdateTaskList()
     {
-        if (activeTasks.Count == 0)
-        {
-            return;
-        }
         tasksDisplay.text = "";
 
-        foreach (Exhibit exhibit in activeTasks)
+        foreach (Vector2Int task in activeTasks)
         {
-            tasksDisplay.text += "- " + exhibit.TaskLabel + "\n";
+            tasksDisplay.text += "• " + tasks[task.y]
+                + " in " + rooms[task.x] + "\n";
         }
-
-
     }
+
+
+
  
 }
