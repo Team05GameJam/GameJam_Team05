@@ -53,10 +53,7 @@ public class TasksDisplaying : MonoBehaviour
 
     private void UpdateTaskList()
     {
-        if (activeTasks.Count == 0)
-        {
-            return;
-        }
+        
         tasksDisplay.text = "";
 
         foreach (Exhibit exhibit in activeTasks)
