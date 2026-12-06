@@ -4,7 +4,7 @@ namespace Enemy
 {
     public class DontLookEnemyTask : EnemyAttackTask
     {
-        public DontLookEnemyTask(PlayerStatus playerStatus) : base(2f, new Vector2(4f, 7f),
+        public DontLookEnemyTask(PlayerStatus playerStatus) : base(2f, new Vector2(4f, 7f),"Don't Look At Him",
             playerStatus){}
 
         public override bool IsTaskCompleted()

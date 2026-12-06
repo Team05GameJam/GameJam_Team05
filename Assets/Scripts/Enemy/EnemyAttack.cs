@@ -8,6 +8,10 @@ using Random = UnityEngine.Random;
 public class EnemyAttack : MonoBehaviour
 {
     [SerializeField] private float chaseSpeed = 10;
+    [SerializeField] private RuntimeAnimatorController medievalController;
+    [SerializeField] private RuntimeAnimatorController antiqueController;
+    [SerializeField] private RuntimeAnimatorController dinoController;
+    [SerializeField] private RuntimeAnimatorController japanController;
     private Rigidbody2D _body;
     
     private List<EnemyAttackTask> _tasks;
@@ -21,13 +25,32 @@ public class EnemyAttack : MonoBehaviour
     private bool _isCheckingTask = false;
     private bool _isChasing = false;
     private EnemyMessage _enemyMessage;
+    private float _localScaleX;
+    private Animator _animator;
 
     private void Awake()
     {
+        _localScaleX = transform.localScale.x;
         _body = GetComponent<Rigidbody2D>();
         _playerStatus = FindFirstObjectByType<PlayerStatus>();
         _tasks = new List<EnemyAttackTask> { new DontLookEnemyTask(_playerStatus), new HideEnemyTask(_playerStatus, _body), new FlashlightOffEnemyTask(_playerStatus), new SafeEnemyTask(_playerStatus), new DontMoveEnemyTask(_playerStatus) };//, , new PlugEarsEnemyTask(_playerStatus), };
         _enemyMessage = GetComponentInChildren<EnemyMessage>();
+        _animator = GetComponent<Animator>();
+        switch (_playerStatus.GetCurrentPlayerArea())
+        {
+            case PlayerStatus.Area.Medieval:
+                _animator.runtimeAnimatorController = medievalController;
+                break;
+            case PlayerStatus.Area.Antique:
+                _animator.runtimeAnimatorController = antiqueController;
+                break;
+            case PlayerStatus.Area.Dino:
+                _animator.runtimeAnimatorController = dinoController;
+                break;
+            case PlayerStatus.Area.Japan:
+                _animator.runtimeAnimatorController = japanController;
+                break;
+        }
         StartCoroutine(InitiateAttack());
     }
     
@@ -35,6 +58,8 @@ public class EnemyAttack : MonoBehaviour
     private void Update()
     {
         if(!_isAttackInitiated) return;
+        transform.localScale = new Vector3(_playerStatus.GetPlayerPosition().x - _body.position.x < 0 ? 1 * _localScaleX : -1 * _localScaleX,
+                                    transform.localScale.y, transform.localScale.z);
         _enemyMessage.isVisible = true;
         if (_isCheckingTask)
         {
@@ -70,6 +95,8 @@ public class EnemyAttack : MonoBehaviour
         _currentSafeWindowTimer = _currentTask.GetSafeWindowTime();
         Vector2 taskCompletedDelayBounds = _currentTask.GetTaskCompletedDelayBounds();
         _currentTaskCompletedDelay = Random.Range(taskCompletedDelayBounds.x, taskCompletedDelayBounds.y);
+        
+        _enemyMessage.SetText(_currentTask.GetMessage());
         
         _isAttackInitiated = true;
         _isCheckingTask = false;

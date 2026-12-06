@@ -6,7 +6,7 @@ namespace Enemy
     {
         private Rigidbody2D _body;
 
-        public HideEnemyTask(PlayerStatus playerStatus, Rigidbody2D body) : base(7f, new Vector2(5f, 8f), playerStatus)
+        public HideEnemyTask(PlayerStatus playerStatus, Rigidbody2D body) : base(7f, new Vector2(5f, 8f), "Hide", playerStatus)
         {
             _body = body;
         }

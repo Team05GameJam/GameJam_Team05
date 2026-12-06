@@ -1,5 +1,6 @@
 using System;
 using NUnit.Framework.Constraints;
+using TMPro;
 using UnityEngine;
 
 public class EnemyMessage : MonoBehaviour
@@ -31,5 +32,11 @@ public class EnemyMessage : MonoBehaviour
             }
         }
         else text.SetActive(false);
+    }
+
+    public void SetText(string message)
+    {
+        TMP_Text tmp = GetComponentInChildren<TMP_Text>();
+        tmp.text = message;
     }
 }

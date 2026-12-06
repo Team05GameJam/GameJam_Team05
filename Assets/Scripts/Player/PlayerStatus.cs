@@ -45,10 +45,6 @@ public class PlayerStatus : MonoBehaviour
             {
                 return true;
             }
-            else
-            {
-                Debug.Log("Blocked");
-            }
         }
         
         return false;
@@ -75,6 +71,16 @@ public class PlayerStatus : MonoBehaviour
     public bool IsPlayerMoving()
     {
         return !Mathf.Approximately(_playerBody.linearVelocityX, 0) || !Mathf.Approximately(_playerBody.linearVelocityY, 0);
+    }
+
+    public enum Area
+    {
+        Medieval, Antique, Dino, Japan
+    }
+
+    public Area GetCurrentPlayerArea()
+    {
+        return Area.Dino;
     }
 
     public void OnDrawGizmos()
