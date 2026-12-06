@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using TMPro;
 
@@ -15,9 +16,12 @@ public class Zegar : MonoBehaviour
     [SerializeField] private int stopBreakingHour = 4; 
 
     private float time;
+    private int previousHour;
     private int currentHour;
     public bool CanExhibitsBreak => currentHour >= startHour || currentHour < stopBreakingHour;
 
+    
+    public event Action<int> OnHourChanged;
     private void Awake()
     {
         Instance = this;
@@ -27,7 +31,10 @@ public class Zegar : MonoBehaviour
     void Start()
     {
         time = startHour * 3600f + startMinute * 60f;
+        previousHour = startHour;
         UpdateClock();
+        
+        FindFirstObjectByType<EnemyManager>().SetClock(this);
     }
 
     void Update()
@@ -40,6 +47,11 @@ public class Zegar : MonoBehaviour
     {
         int hour = Mathf.FloorToInt(time / 3600f);
         currentHour = hour % 24;
+        if (hour != previousHour)
+        {
+            OnHourChanged?.Invoke(hour - previousHour);
+            previousHour = hour;
+        }
         int minutes = Mathf.FloorToInt((time-hour * 3600f)/60f);
 
 
