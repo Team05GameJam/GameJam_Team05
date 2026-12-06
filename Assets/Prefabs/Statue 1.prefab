@@ -56,6 +56,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 1138284710911300301, guid: b4e87a9de10ad6443b845b2027b13235, type: 3}
+    - target: {fileID: 4290663323591322540, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: isBroken
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
       propertyPath: brokenSprite
       value: 

@@ -44,8 +44,11 @@ public class Exhibit : MonoBehaviour
         }
 
         if (Zegar.Instance != null && !Zegar.Instance.CanExhibitsBreak)
+        {
+            return;
+        }
 
-
+        isBroken = true;
         ResetRepairProgress();
         UpdateVisuals(true);
         OnExhibitBroken?.Invoke(this);

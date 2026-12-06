@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -5404749778001999961, guid: f5680285d467a104f9e0e7d26073e77f, type: 3}
+    - target: {fileID: 4290663323591322540, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5023705197254934029, guid: 935763e4c1c495d49ad879a607c33913, type: 3}
     m_RemovedGameObjects: []
