@@ -323,8 +323,8 @@ TextureImporter:
       name: sciany_all_2_10
       rect:
         serializedVersion: 2
-        x: 0
-        y: 64
+        x: 320
+        y: 96
         width: 32
         height: 32
       alignment: 0
@@ -345,8 +345,8 @@ TextureImporter:
       name: sciany_all_2_11
       rect:
         serializedVersion: 2
-        x: 32
-        y: 64
+        x: 352
+        y: 96
         width: 32
         height: 32
       alignment: 0
@@ -367,7 +367,7 @@ TextureImporter:
       name: sciany_all_2_12
       rect:
         serializedVersion: 2
-        x: 64
+        x: 0
         y: 64
         width: 32
         height: 32
@@ -389,7 +389,7 @@ TextureImporter:
       name: sciany_all_2_13
       rect:
         serializedVersion: 2
-        x: 96
+        x: 32
         y: 64
         width: 32
         height: 32
@@ -411,7 +411,7 @@ TextureImporter:
       name: sciany_all_2_14
       rect:
         serializedVersion: 2
-        x: 128
+        x: 64
         y: 64
         width: 32
         height: 32
@@ -433,7 +433,7 @@ TextureImporter:
       name: sciany_all_2_15
       rect:
         serializedVersion: 2
-        x: 160
+        x: 96
         y: 64
         width: 32
         height: 32
@@ -455,7 +455,7 @@ TextureImporter:
       name: sciany_all_2_16
       rect:
         serializedVersion: 2
-        x: 192
+        x: 128
         y: 64
         width: 32
         height: 32
@@ -477,7 +477,7 @@ TextureImporter:
       name: sciany_all_2_17
       rect:
         serializedVersion: 2
-        x: 224
+        x: 160
         y: 64
         width: 32
         height: 32
@@ -499,7 +499,7 @@ TextureImporter:
       name: sciany_all_2_18
       rect:
         serializedVersion: 2
-        x: 256
+        x: 192
         y: 64
         width: 32
         height: 32
@@ -521,8 +521,8 @@ TextureImporter:
       name: sciany_all_2_19
       rect:
         serializedVersion: 2
-        x: 0
-        y: 32
+        x: 224
+        y: 64
         width: 32
         height: 32
       alignment: 0
@@ -543,8 +543,8 @@ TextureImporter:
       name: sciany_all_2_20
       rect:
         serializedVersion: 2
-        x: 32
-        y: 32
+        x: 256
+        y: 64
         width: 32
         height: 32
       alignment: 0
@@ -565,8 +565,8 @@ TextureImporter:
       name: sciany_all_2_21
       rect:
         serializedVersion: 2
-        x: 64
-        y: 32
+        x: 288
+        y: 64
         width: 32
         height: 32
       alignment: 0
@@ -587,8 +587,8 @@ TextureImporter:
       name: sciany_all_2_22
       rect:
         serializedVersion: 2
-        x: 96
-        y: 32
+        x: 320
+        y: 64
         width: 32
         height: 32
       alignment: 0
@@ -609,8 +609,8 @@ TextureImporter:
       name: sciany_all_2_23
       rect:
         serializedVersion: 2
-        x: 128
-        y: 32
+        x: 352
+        y: 64
         width: 32
         height: 32
       alignment: 0
@@ -631,7 +631,7 @@ TextureImporter:
       name: sciany_all_2_24
       rect:
         serializedVersion: 2
-        x: 160
+        x: 0
         y: 32
         width: 32
         height: 32
@@ -653,7 +653,7 @@ TextureImporter:
       name: sciany_all_2_25
       rect:
         serializedVersion: 2
-        x: 192
+        x: 32
         y: 32
         width: 32
         height: 32
@@ -675,7 +675,7 @@ TextureImporter:
       name: sciany_all_2_26
       rect:
         serializedVersion: 2
-        x: 224
+        x: 64
         y: 32
         width: 32
         height: 32
@@ -697,7 +697,7 @@ TextureImporter:
       name: sciany_all_2_27
       rect:
         serializedVersion: 2
-        x: 256
+        x: 96
         y: 32
         width: 32
         height: 32
@@ -719,8 +719,8 @@ TextureImporter:
       name: sciany_all_2_28
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 128
+        y: 32
         width: 32
         height: 32
       alignment: 0
@@ -741,8 +741,8 @@ TextureImporter:
       name: sciany_all_2_29
       rect:
         serializedVersion: 2
-        x: 32
-        y: 0
+        x: 160
+        y: 32
         width: 32
         height: 32
       alignment: 0
@@ -763,8 +763,8 @@ TextureImporter:
       name: sciany_all_2_30
       rect:
         serializedVersion: 2
-        x: 64
-        y: 0
+        x: 192
+        y: 32
         width: 32
         height: 32
       alignment: 0
@@ -785,8 +785,8 @@ TextureImporter:
       name: sciany_all_2_31
       rect:
         serializedVersion: 2
-        x: 96
-        y: 0
+        x: 224
+        y: 32
         width: 32
         height: 32
       alignment: 0
@@ -807,8 +807,8 @@ TextureImporter:
       name: sciany_all_2_32
       rect:
         serializedVersion: 2
-        x: 128
-        y: 0
+        x: 256
+        y: 32
         width: 32
         height: 32
       alignment: 0
@@ -829,8 +829,8 @@ TextureImporter:
       name: sciany_all_2_33
       rect:
         serializedVersion: 2
-        x: 160
-        y: 0
+        x: 288
+        y: 32
         width: 32
         height: 32
       alignment: 0
@@ -851,8 +851,8 @@ TextureImporter:
       name: sciany_all_2_34
       rect:
         serializedVersion: 2
-        x: 192
-        y: 0
+        x: 320
+        y: 32
         width: 32
         height: 32
       alignment: 0
@@ -873,8 +873,8 @@ TextureImporter:
       name: sciany_all_2_35
       rect:
         serializedVersion: 2
-        x: 224
-        y: 0
+        x: 352
+        y: 32
         width: 32
         height: 32
       alignment: 0
@@ -895,7 +895,7 @@ TextureImporter:
       name: sciany_all_2_36
       rect:
         serializedVersion: 2
-        x: 256
+        x: 0
         y: 0
         width: 32
         height: 32
@@ -909,6 +909,248 @@ TextureImporter:
       bones: []
       spriteID: 81b4c1b50311d0d46ac4ed67c9c67a89
       internalID: -2026225430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sciany_all_2_37
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d43cd6c6cdec644b880cdefd5c70222
+      internalID: 767424345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sciany_all_2_38
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f10040c503c6a0d40b325217b24efe46
+      internalID: 2028349472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sciany_all_2_39
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aebea176a081b84594b59e2b6fa28a5
+      internalID: -1349850665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sciany_all_2_40
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 610b15e98353e8f4abb719c4d81ac93d
+      internalID: -2026612279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sciany_all_2_41
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ba5ffa28ccf47447a209eff8e81d45a
+      internalID: -1420763160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sciany_all_2_42
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe7e4f502765508478c245a89256b7aa
+      internalID: 1910715643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sciany_all_2_43
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6443d70b72a278442b9b41db3fedb28b
+      internalID: -551874296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sciany_all_2_44
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f62e4a1d3695c0841994ddf3f448613a
+      internalID: 1401213778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sciany_all_2_45
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0379c02f60a5a5f47b140f34ddf77203
+      internalID: 733419240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sciany_all_2_46
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3912b49eaa615cc469cf51bae1941bb2
+      internalID: 1014923389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sciany_all_2_47
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 296edab7f0e0ea642830cbb2c9ba501a
+      internalID: -1507112741
       vertices: []
       indices: 
       edges: []
@@ -960,7 +1202,18 @@ TextureImporter:
       sciany_all_2_34: 914276496
       sciany_all_2_35: 197430647
       sciany_all_2_36: -2026225430
+      sciany_all_2_37: 767424345
+      sciany_all_2_38: 2028349472
+      sciany_all_2_39: -1349850665
       sciany_all_2_4: 100080669
+      sciany_all_2_40: -2026612279
+      sciany_all_2_41: -1420763160
+      sciany_all_2_42: 1910715643
+      sciany_all_2_43: -551874296
+      sciany_all_2_44: 1401213778
+      sciany_all_2_45: 733419240
+      sciany_all_2_46: 1014923389
+      sciany_all_2_47: -1507112741
       sciany_all_2_5: -1487466515
       sciany_all_2_6: 563946306
       sciany_all_2_7: -1848882266

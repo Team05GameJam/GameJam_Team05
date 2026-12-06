@@ -179,4 +179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d71e993b4159f8e428fb74355cb96ef3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Computer
-  taskManager: {fileID: 0}
+  computerOff: {fileID: 7002578749018860622, guid: f220b7164bcc2964197c20ec5b037f69, type: 3}
+  computerOn: {fileID: 5922067082382255460, guid: 5392b2654191a0e439f6d3fd2ab295f7, type: 3}
+  onFor: 1

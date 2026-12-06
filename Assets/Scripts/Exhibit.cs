@@ -28,7 +28,7 @@ public class Exhibit : MonoBehaviour
     private float currentRepairTime = 0f;
 
     public bool ExhibitIsBroken => isBroken;
-    public string TaskLabel => $"{taskDescription} in the {room}";
+    public string TaskLabel => $"{taskDescription} in the {room} room";
 
     public float RepairDuration => repairDuration;
 
@@ -55,6 +55,7 @@ public class Exhibit : MonoBehaviour
             return;
         }
 
+        isBroken = true;
         ResetRepairProgress();
         UpdateVisuals(true);
         OnExhibitBroken?.Invoke(this);
@@ -95,6 +96,19 @@ public class Exhibit : MonoBehaviour
     private void UpdateVisuals(bool broken)
     {
         isBroken = broken;
-        spriteRenderer.color = isBroken ? brokenColor : repairedColor;
+        
+
+        if (spriteRenderer == null)
+        {
+            return;
+        }
+        if (isBroken)
+        {
+            spriteRenderer.sprite = brokenSprite != null ? brokenSprite : spriteRenderer.sprite;
+        }
+        else
+        {
+            spriteRenderer.sprite = repairedSprite != null ? repairedSprite : spriteRenderer.sprite;
+        }
     }
 }
