@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -8,12 +7,11 @@ public class FloorTrap : MonoBehaviour
     [SerializeField] private float activeTime = 5;
     [SerializeField] private float inactiveTime = 3;
     
-    [SerializeField] private ParticleSystem particleSystem;
+    [SerializeField] private ParticleSystem hitParticle;
 
     private float timeToEnable = 2;
     private SpriteRenderer spriteRenderer;
     private Collider2D trapCollider;
-    private Zegar zegar;
 
     private void Awake()
     {
@@ -21,17 +19,15 @@ public class FloorTrap : MonoBehaviour
         trapCollider = GetComponent<Collider2D>();
     }
 
-    private void Start()
-    {
-        zegar = FindAnyObjectByType<Zegar>();
-    }
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            particleSystem.Play();
-            //zegar.AddMinutes(minutesToAdd);
+            hitParticle.Play();
+            if (Zegar.Instance != null)
+            {
+                Zegar.Instance.AddMinutes(minutesToAdd);
+            }
             
             FindAnyObjectByType<PlayerMovement>().DisableControl();
             Invoke("EnableControl", timeToEnable);
