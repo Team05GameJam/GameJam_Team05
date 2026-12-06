@@ -18001,11 +18001,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5098599729225122177, guid: 4057c9ee7e3b6544086814015b697802, type: 3}
       propertyPath: enemySpawnDelayBounds.x
-      value: 10
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 5098599729225122177, guid: 4057c9ee7e3b6544086814015b697802, type: 3}
       propertyPath: enemySpawnDelayBounds.y
-      value: 16
+      value: 160
       objectReference: {fileID: 0}
     - target: {fileID: 7018336123805817954, guid: 4057c9ee7e3b6544086814015b697802, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.size
