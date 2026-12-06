@@ -8,10 +8,13 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private bool canControlPlayer = true;
+    private Animator _animator;
+    public Vector2 Orientation = new Vector2(0,-1);
     
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        _animator = GetComponent<Animator>();
     }
 
     private void Update()
@@ -23,10 +26,25 @@ public class PlayerMovement : MonoBehaviour
         UpdateFacingDirection();
     }
 
-    public void Move(InputAction.CallbackContext context) {
+    public void Move(InputAction.CallbackContext context)
+    {
+        
+        
+        _animator.SetBool("isWalking", true);
+        
+        if(context.canceled)
         {
-            moveInput = context.ReadValue<Vector2>();
-        } 
+            _animator.SetBool("isWalking", false);
+            _animator.SetFloat("LastInputX",moveInput.x );
+            _animator.SetFloat("LastInputY",moveInput.y );
+            
+        }
+        moveInput = context.ReadValue<Vector2>();
+        if(Mathf.Abs(moveInput.x) > 0) Orientation = new Vector2(moveInput.x > 0 ? 1 : -1, 0);
+        else if(Mathf.Abs(moveInput.y) > 0) Orientation = new Vector2(0, moveInput.normalized.y);
+        _animator.SetFloat("InputX", moveInput.x);
+        _animator.SetFloat("InputY", moveInput.y);
+        
     }
 
     public void DisableControl()
@@ -45,15 +63,6 @@ public class PlayerMovement : MonoBehaviour
         if (moveInput.sqrMagnitude < 0.01f)
         {
             return;
-        }
-
-        if (Mathf.Abs(moveInput.x) > Mathf.Abs(moveInput.y))
-        {
-            transform.up = moveInput.x > 0 ? Vector2.right : Vector2.left;
-        }
-        else if (Mathf.Abs(moveInput.y) > Mathf.Abs(moveInput.x))
-        {
-            transform.up = moveInput.y > 0 ? Vector2.up : Vector2.down;
         }
     }
 

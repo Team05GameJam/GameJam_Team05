@@ -2,15 +2,15 @@ using System;
 using UnityEngine;
 
 public class Exhibit : MonoBehaviour
-{ 
+{
     public enum MusemRoom
     {
-        Red, Green, Blue, Yellow, WestCorridor, EastCorridor, NorthCorridor, MainHall
+        Red, Green, Blue, Yellow, WestCorridor,
+        EastCorridor, NorthCorridor, MainHall
     }
 
     public static event Action<Exhibit> OnExhibitBroken;
     public static event Action<Exhibit> OnExhibitRepaired;
-
 
     [SerializeField] MusemRoom room = MusemRoom.MainHall;
     [SerializeField] protected string taskDescription = "Repair the exhibit";
@@ -29,6 +29,13 @@ public class Exhibit : MonoBehaviour
 
     public bool ExhibitIsBroken => isBroken;
     public string TaskLabel => $"{taskDescription} in the {room} room";
+
+    public float RepairDuration => repairDuration;
+
+    public float RepairProgress =>
+        repairDuration > 0f
+        ? Mathf.Clamp01(currentRepairTime / repairDuration)
+        : 1f;
 
     void Awake()
     {
@@ -60,13 +67,13 @@ public class Exhibit : MonoBehaviour
         {
             return;
         }
+
         currentRepairTime += deltaTime;
 
         if (currentRepairTime >= repairDuration)
         {
             RepairExhibit();
         }
-
     }
 
     public void ResetRepairProgress()
@@ -74,21 +81,17 @@ public class Exhibit : MonoBehaviour
         currentRepairTime = 0f;
     }
 
-
-
     public virtual void RepairExhibit()
     {
         if (!isBroken)
         {
             return;
         }
+
         currentRepairTime = 0f;
         UpdateVisuals(false);
         OnExhibitRepaired?.Invoke(this);
     }
-
-
-
 
     private void UpdateVisuals(bool broken)
     {
@@ -108,5 +111,4 @@ public class Exhibit : MonoBehaviour
             spriteRenderer.sprite = repairedSprite != null ? repairedSprite : spriteRenderer.sprite;
         }
     }
-
 }

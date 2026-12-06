@@ -7,11 +7,24 @@ public class PlayerInteract : MonoBehaviour
     private Exhibit currentExhibit;
     private bool isHoldingInteract;
 
+    private TaskWheel taskWheel;
+
     private void Update()
     {
-        if(isHoldingInteract && currentExhibit != null && currentExhibit.ExhibitIsBroken)
+        if (isHoldingInteract && currentExhibit != null
+            && currentExhibit.ExhibitIsBroken)
         {
             currentExhibit.MakeRepair(Time.deltaTime);
+
+            if (!currentExhibit.ExhibitIsBroken)
+            {
+                isHoldingInteract = false;
+                taskWheel?.CancelTask();
+            }
+            else
+            {
+                taskWheel?.UpdateProgress(currentExhibit.RepairProgress);
+            }
         }
     }
 
@@ -19,25 +32,28 @@ public class PlayerInteract : MonoBehaviour
     {
         if (context.started)
         {
-
             if (currentComputer != null)
             {
                 currentComputer.UseComputer();
                 return;
             }
 
-            isHoldingInteract = true;
-
             if (currentExhibit != null && currentExhibit.ExhibitIsBroken)
             {
-                currentExhibit.MakeRepair(0f);
+                if (taskWheel == null)
+                {
+                    taskWheel = FindFirstObjectByType<TaskWheel>();
+                }
+
+                isHoldingInteract = true;
+
+                taskWheel?.StartTask();
             }
         }
         else if (context.canceled)
         {
             StopRepairing();
         }
-     
     }
 
     private void StopRepairing()
@@ -51,9 +67,15 @@ public class PlayerInteract : MonoBehaviour
     {
         if (collision.TryGetComponent(out Exhibit exhibit))
         {
+            if (currentExhibit != null && currentExhibit != exhibit)
+            {
+                currentExhibit.ResetRepairProgress();
+                isHoldingInteract = false;
+                taskWheel?.CancelTask();
+            }
+
             currentExhibit = exhibit;
         }
-
         else if (collision.TryGetComponent(out Computer computer))
         {
             currentComputer = computer;
@@ -62,16 +84,20 @@ public class PlayerInteract : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.TryGetComponent(out Exhibit exhibit) && exhibit == currentExhibit)
+        if (collision.TryGetComponent(out Exhibit exhibit)
+            && exhibit == currentExhibit)
         {
+            currentExhibit.ResetRepairProgress();
+
+            isHoldingInteract = false;
+            taskWheel?.CancelTask();
+
             currentExhibit = null;
         }
-        else if (collision.TryGetComponent(out Computer computer) && computer == currentComputer)
+        else if (collision.TryGetComponent(out Computer computer)
+                 && computer == currentComputer)
         {
             currentComputer = null;
         }
     }
-
-
-
 }
