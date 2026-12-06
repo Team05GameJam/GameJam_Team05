@@ -14,8 +14,12 @@ public class Flashlight : MonoBehaviour
     private PlayerMovement _playerMovement;
     private Rigidbody2D _playerRB;
     
+    private  AudioSource _audioSource;
+    [SerializeField] private AudioClip _flashlightSound;
+    
     void Start()
     {
+        _audioSource = GetComponent<AudioSource>();
         flashlightLight.intensity = 0;
         _playerMovement = GetComponent<PlayerMovement>();
         _playerRB = GetComponent<Rigidbody2D>();
@@ -58,6 +62,7 @@ public class Flashlight : MonoBehaviour
             flashlightLight.intensity = lightIntensityOn;
             bLightOn = true;
         }
+        _audioSource.PlayOneShot(_flashlightSound);
     }
 
     public bool IsFlashlightOn()
