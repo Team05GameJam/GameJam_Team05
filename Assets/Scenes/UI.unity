@@ -401,6 +401,7 @@ GameObject:
   - component: {fileID: 270985367}
   - component: {fileID: 270985366}
   - component: {fileID: 270985368}
+  - component: {fileID: 270985369}
   m_Layer: 5
   m_Name: Task list
   m_TagString: Untagged
@@ -480,6 +481,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaskListToggle
   taskPanel: {fileID: 270985365}
+--- !u!114 &270985369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 270985364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27b2b4818cf921543b603e75bd0a721a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TasksDisplaying
+  tasksDisplay: {fileID: 1287225291}
 --- !u!1 &288320905
 GameObject:
   m_ObjectHideFlags: 0
@@ -3241,6 +3255,7 @@ MonoBehaviour:
   timeSpeed: 60
   startHour: 22
   startMinute: 0
+  stopBreakingHour: 4
 --- !u!114 &1509544097
 MonoBehaviour:
   m_ObjectHideFlags: 0
